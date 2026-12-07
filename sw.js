@@ -1,5 +1,5 @@
 // Gym Check-in offline cache. Bump VERSION when the app files change.
-const VERSION = "gym-v1";
+const VERSION = "gym-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
@@ -13,6 +13,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   // App pages: network first so updates arrive, cache when offline.
+  // Demo videos: let the browser stream them (range requests can't be cached as-is).
+  if (url.origin === location.origin && /\.mp4$/.test(url.pathname)) return;
   if (url.origin === location.origin) {
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); return r; })
       .catch(() => caches.match(req).then(r => r || caches.match("index.html"))));
