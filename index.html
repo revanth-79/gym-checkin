@@ -129,7 +129,7 @@ select{font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px 
 
 <div class="wrap" id="app"></div>
 <div class="dock" id="dock" hidden></div>
-<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="plTitle"><video id="plVid" playsinline muted loop controls></video><p id="plTitle"></p><small id="plTip"></small><button id="plClose">Close</button></div>
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="plTitle"><video id="plVid" playsinline muted loop controls></video><p id="plTitle"></p><small id="plTip"></small><small style="margin-top:6px;opacity:.7">Demo clip made with Google Gemini</small><button id="plClose">Close</button></div>
 
 <script>
 /* ---------- exercise figures: two key poses per movement, animated between ---------- */
@@ -347,6 +347,8 @@ const demo=n=>"https://www.youtube.com/results?search_query="+encodeURIComponent
 /* Anime demo clips made with Gemini (Veo). Exercises not listed here keep the animated figure. */
 const VIDS={
  "Barbell Bench Press":"barbell-bench-press",
+ "Romanian Deadlift":"romanian-deadlift",
+ "Back Squat":"back-squat",
 };
 const vslug=n=>VIDS[n];
 function media(v){const f=vslug(v.n);
